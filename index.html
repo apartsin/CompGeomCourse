@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational Geometry and Geographic Information Systems | HIT</title>
+<style>
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  font-family:"Charter","Iowan Old Style","Source Serif Pro",Georgia,"Times New Roman",serif;
+  color:#111418;
+  background:#fff;
+  margin:0;
+  line-height:1.6;
+  font-size:17px;
+  hyphens:auto;
+}
+p, li{ text-align:justify; }
+a{ color:#14385c; }
+.topnav{ border-bottom:1px solid #d1d4d8; background:#fff; position:sticky; top:0; z-index:5; }
+.topnav .inner{ max-width:900px; margin:0 auto; padding:12px 28px; display:flex; align-items:baseline; gap:18px; }
+.topnav .brand{ font-weight:700; color:#111418; text-decoration:none; font-size:1rem; }
+.topnav .brand span{ color:#5a626c; font-weight:400; }
+.topnav nav{ margin-left:auto; display:flex; gap:18px; font-size:.92rem; }
+.topnav nav a{ text-decoration:none; color:#2c3138; white-space:nowrap; }
+.topnav nav a:hover{ color:#14385c; }
+.wrap{ max-width:900px; margin:0 auto; padding:34px 28px 80px; }
+.hero{ border-bottom:2px solid #111418; padding-bottom:18px; margin-bottom:8px; }
+.mark{
+  width:60px;
+  height:60px;
+  border:2px solid #14385c;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#14385c;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin:0 0 16px;
+}
+.eyebrow{ font-variant:small-caps; letter-spacing:.1em; color:#14385c; font-weight:700; font-size:.8rem; margin:0 0 6px; text-align:left; hyphens:none; }
+.hero h1{ font-size:2rem; line-height:1.18; margin:0 0 8px; font-weight:700; letter-spacing:0; }
+.hero .heb{ color:#2c3138; font-size:1.05rem; margin:0 0 12px; direction:rtl; text-align:left; }
+.hero .sub{ color:#2c3138; font-style:italic; font-size:1.1rem; margin:0 0 12px; text-align:left; hyphens:none; }
+.hero .meta{ display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.9rem; color:#2c3138; text-align:left; hyphens:none; }
+.hero .meta b{ color:#111418; }
+h2{ font-size:1.22rem; color:#14385c; font-weight:700; margin:32px 0 12px; padding-bottom:6px; border-bottom:1px solid #d1d4d8; }
+h3{ color:#111418; }
+p{ margin:0 0 12px; }
+ul.clean{ margin:6px 0 14px; padding-left:1.2em; }
+ul.clean li{ margin:0 0 7px; }
+.layers{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; margin-top:10px; }
+.layer{ border:1px solid #d1d4d8; border-left:4px solid #14385c; border-radius:0 8px 8px 0; padding:10px 14px; background:#fff; }
+.layer .nm{ font-weight:700; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.86rem; color:#14385c; display:block; margin-bottom:2px; }
+.layer .ds{ color:#2c3138; font-size:.9rem; }
+.layer.l1{ border-left-color:#1f6f54; } .layer.l1 .nm{ color:#1f6f54; }
+.layer.l2{ border-left-color:#0b6b8a; } .layer.l2 .nm{ color:#0b6b8a; }
+.layer.l3{ border-left-color:#7a3e9d; } .layer.l3 .nm{ color:#7a3e9d; }
+.layer.l4{ border-left-color:#b5530b; } .layer.l4 .nm{ color:#b5530b; }
+.layer.l5{ border-left-color:#9d2b4e; } .layer.l5 .nm{ color:#9d2b4e; }
+.layer.l6{ border-left-color:#3a4b9d; } .layer.l6 .nm{ color:#3a4b9d; }
+.ocards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:8px; margin-top:10px; }
+.ocard{ display:flex; align-items:center; gap:9px; border:1px solid #d1d4d8; border-radius:8px; padding:8px 12px; background:#fff; font-size:.9rem; text-align:left; }
+.ocard .n{ flex:0 0 auto; width:22px; height:22px; border-radius:50%; background:#14385c; color:#fff; font-weight:700; font-size:.74rem; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,Menlo,Consolas,monospace; }
+.ocard .oi{ flex:0 0 auto; font-size:1.05rem; line-height:1; }
+.ocard .ot{ color:#2c3138; }
+.callout{ background:#f4f5f7; border-left:3px solid #14385c; border-radius:0 5px 5px 0; padding:12px 16px; margin:14px 0 0; font-size:.96rem; color:#2c3138; }
+.callout b{ color:#111418; }
+.presentation-slot{ background:#fff8e8; border-left:4px solid #7a5a14; border-radius:0 5px 5px 0; padding:9px 12px; margin-top:8px; color:#2c3138; }
+.presentation-slot i{ color:#7a5a14 !important; }
+.presentation-slot b{ color:#111418; }
+.weeks{ border-collapse:collapse; width:100%; font-size:.95rem; margin-top:8px; table-layout:auto; }
+.weeks th{ text-align:left; font-variant:small-caps; letter-spacing:.05em; color:#5a626c; font-weight:700; font-size:.8rem; border-bottom:1.5px solid #111418; padding:7px 10px; }
+.weeks td{ padding:9px 10px; border-top:1px solid #e6e8eb; vertical-align:top; }
+.weeks tr.part td{ background:#f7f8fa; color:#14385c; font-variant:small-caps; letter-spacing:.06em; font-weight:700; font-size:.85rem; }
+.weeks td.weekcell{ padding:13px 14px 15px; }
+.weeks .weektop{ margin:0 0 4px; text-align:left; }
+.weeks .weeknum{ display:inline-block; font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; color:#fff; background:#14385c; border-radius:4px; padding:2px 9px; font-size:.78rem; }
+.weeks .weektopic{ display:block; margin-top:4px; }
+.weeks .weekrule{ border-top:1px solid #d1d4d8; margin:10px 0; }
+.weeks .weeklinks{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:flex-start; margin:0 0 8px; }
+.weeks .weeklinks a{ display:inline-block; text-decoration:none; font-weight:700; line-height:1.25; }
+.weeks .weekstudy{ color:#2c3138; font-size:.86rem; line-height:1.4; }
+.weeks .weekstudy i{ display:block; font-style:normal; font-variant:small-caps; letter-spacing:.05em; font-weight:700; font-size:.76rem; color:#14385c; margin:0 0 1px; }
+.weeks .weekstudy .study-block{ display:block; margin:0 0 7px; }
+.steps{ display:grid; gap:14px; margin:8px 0 0; }
+.step{ border:1px solid #d1d4d8; border-left:4px solid #14385c; border-radius:0 6px 6px 0; padding:14px 18px; background:#fff; }
+.step.a{ border-left-color:#2f6f4f; }
+.step.b{ border-left-color:#14385c; }
+.step.c{ border-left-color:#7a5a14; }
+.step h3{ margin:0 0 8px; font-size:1.02rem; color:#111418; }
+.step h3 .tag{ font-variant:small-caps; letter-spacing:.05em; font-size:.7rem; font-weight:700; color:#5a626c; display:block; margin-bottom:2px; }
+.step p{ margin:0; }
+.pcard{ border:1px solid #d1d4d8; border-left:4px solid #7a5a14; border-radius:0 6px 6px 0; padding:13px 18px; margin:0 0 14px; background:#fff; }
+.pcard h3{ margin:0 0 4px; font-size:1.05rem; color:#111418; }
+.pcard h3 .n{ color:#7a5a14; font-family:ui-monospace,Menlo,Consolas,monospace; margin-right:.4em; }
+.projmeta{ color:#5a626c; font-size:.9rem; margin:0 0 8px; font-variant:small-caps; letter-spacing:.02em; text-align:left; }
+.pcard ul{ margin:6px 0 0; padding-left:1.2em; }
+.pcard li{ margin:0 0 5px; font-size:.93rem; color:#2c3138; }
+.gtab{ border-collapse:collapse; width:100%; font-size:.95rem; margin-top:8px; }
+.gtab th{ text-align:left; font-variant:small-caps; letter-spacing:.05em; color:#5a626c; font-weight:700; font-size:.8rem; border-bottom:1.5px solid #111418; padding:7px 10px; }
+.gtab td{ padding:9px 10px; border-top:1px solid #e6e8eb; vertical-align:top; }
+.gtab td.pct{ font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; text-align:right; color:#14385c; white-space:nowrap; }
+.gtab tr.sum td{ border-top:1.5px solid #111418; font-weight:700; }
+.refgrid{ display:grid; gap:12px; margin-top:8px; }
+.refcard{ border:1px solid #d1d4d8; border-radius:8px; padding:0; overflow:hidden; display:flex; }
+.refcard .kind{ flex:0 0 104px; background:#f7f8fa; border-right:1px solid #d1d4d8; display:flex; align-items:center; justify-content:center; text-align:center; font-variant:small-caps; letter-spacing:.06em; font-weight:700; font-size:.72rem; color:#14385c; padding:6px; }
+.refcard .body{ padding:11px 16px; }
+.refcard .body b{ color:#111418; }
+.refcard .by{ color:#5a626c; font-size:.84rem; }
+.refcard .note{ color:#2c3138; font-size:.92rem; margin:5px 0 0; }
+footer{ margin-top:46px; padding-top:16px; border-top:1px solid #d1d4d8; color:#5a626c; font-size:.84rem; text-align:center; }
+@media (max-width:680px){
+  body{ font-size:16px; }
+  .wrap{ padding:24px 18px 64px; }
+  .topnav .inner{ padding:10px 18px; align-items:flex-start; flex-direction:column; gap:8px; }
+  .topnav nav{ margin-left:0; flex-wrap:wrap; gap:12px; }
+  .hero h1{ font-size:1.7rem; }
+  .weeks{ font-size:.88rem; }
+  .weeks td.weekcell{ padding:12px 10px 14px; }
+  .refcard{ flex-direction:column; }
+  .refcard .kind{ flex-basis:auto; border-right:0; border-bottom:1px solid #d1d4d8; }
+}
+</style>
+</head>
+<body>
+
+<div class="topnav"><div class="inner">
+  <a class="brand" href="#top">Computational Geometry and Geographic Information Systems <span>&middot; HIT</span></a>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#project">Project</a>
+    <a href="#weekly">Weekly plan</a>
+    <a href="#video-references">Videos</a>
+    <a href="#ai-usage">AI usage</a>
+    <a href="#references">References</a>
+  </nav>
+</div></div>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="mark">CG</div>
+    <p class="eyebrow">0-66122 &middot; HIT &middot; Elective Course &middot; Semester B &middot; Year of Study 2025</p>
+    <h1>Computational Geometry and Geographic Information Systems</h1>
+    <p class="heb" lang="he">גיאומטריה חישובית ומערכות מידע גיאוגרפי</p>
+    <p class="sub">GIS concepts taught through computational geometry primitives, spatial data structures, and map algorithms</p>
+    <div class="meta">
+      <span><b>Course work:</b> semester GIS project with three student presentations</span>
+    </div>
+  </section>
+
+  <h2 id="overview">About This Course</h2>
+  <p>This elective combines Geographic Information Systems knowledge with the computational geometry primitives that make GIS systems work. Students learn GIS as an integrated system for capturing, storing, managing, querying, analyzing, visualizing, and communicating spatial information. Core GIS concepts such as maps, coordinate systems, projections, vector and raster layers, terrain, imagery, geodatabases, cartography, and web maps are taught alongside the geometric representations and algorithms behind them.</p>
+  <p>The course treats every GIS topic as both an application and a computation. A parcel layer becomes a set of polygons; a road network becomes a graph embedded in the plane; a terrain model becomes a triangulation or raster surface; an orthophoto becomes georeferenced imagery; a spatial query becomes a geometric predicate, index lookup, or range search.</p>
+  <p>The goal is for students to understand GIS practice and the computer-science foundations underneath it: robust geometric primitives, spatial predicates, planar subdivisions, triangulations, nearest-neighbor search, range queries, map overlay, spatial indexing, shortest paths, approximation, and scalable map processing.</p>
+
+  <div class="layers">
+    <div class="layer l1"><span class="nm">Maps As Geometry</span><span class="ds">GIS layers represented as points, polylines, polygons, rasters, grids, surfaces, and planar subdivisions.</span></div>
+    <div class="layer l2"><span class="nm">Coordinate Foundations</span><span class="ds">Map scale, geodesy, datums, projections, coordinate systems, and the computational consequences of spatial reference choices.</span></div>
+    <div class="layer l3"><span class="nm">Geometric Predicates</span><span class="ds">Orientation tests, point-in-polygon, segment intersection, topology checks, containment, adjacency, and map validation.</span></div>
+    <div class="layer l4"><span class="nm">GIS Algorithms</span><span class="ds">Convex hulls, triangulation, Voronoi diagrams, Delaunay triangulation, map overlay, polygon clipping, and simplification.</span></div>
+    <div class="layer l5"><span class="nm">Spatial Data Structures</span><span class="ds">Quadtrees, k-d trees, R-trees, geodatabases, range queries, nearest-neighbor search, and spatial joins.</span></div>
+    <div class="layer l6"><span class="nm">Applied GIS Systems</span><span class="ds">Cartography, symbology, GPS, LiDAR, aerial photography, remote sensing, orthophotos, web maps, and routing.</span></div>
+  </div>
+
+  <h2 id="outcomes">Course Objectives And Learning Outcomes</h2>
+  <p>By the end of the course, students will be able to explain GIS as a complete spatial-information system, connect GIS knowledge with computational geometry primitives, and use that connection to design, explain, and evaluate spatial analysis workflows.</p>
+  <div class="ocards">
+    <div class="ocard"><span class="n">1</span><span class="oi">S</span><span class="ot">Explain GIS as a system: spatial data capture, storage, management, querying, analysis, visualization, and decision support.</span></div>
+    <div class="ocard"><span class="n">2</span><span class="oi">M</span><span class="ot">Represent GIS layers as geometric data: points, polylines, polygons, rasters, grids, and terrain surfaces.</span></div>
+    <div class="ocard"><span class="n">3</span><span class="oi">C</span><span class="ot">Explain how scale, projections, coordinate systems, datums, and geodesy affect spatial computation.</span></div>
+    <div class="ocard"><span class="n">4</span><span class="oi">P</span><span class="ot">Use geometric primitives, predicates, and orientation tests to reason about spatial objects.</span></div>
+    <div class="ocard"><span class="n">5</span><span class="oi">I</span><span class="ot">Apply point-in-polygon tests and line-segment intersection methods to containment, crossing, and layer-cleaning tasks.</span></div>
+    <div class="ocard"><span class="n">6</span><span class="oi">T</span><span class="ot">Use triangulation, Voronoi diagrams, Delaunay triangulation, and TIN models for proximity, terrain, and interpolation contexts.</span></div>
+    <div class="ocard"><span class="n">7</span><span class="oi">X</span><span class="ot">Describe map overlay, polygon clipping, and planar-subdivision operations behind layered GIS analysis.</span></div>
+    <div class="ocard"><span class="n">8</span><span class="oi">D</span><span class="ot">Compare quadtrees, k-d trees, R-trees, and geodatabase indexes for spatial query workloads.</span></div>
+    <div class="ocard"><span class="n">9</span><span class="oi">Q</span><span class="ot">Analyze nearest-neighbor search, range queries, spatial joins, and routing queries in map data.</span></div>
+    <div class="ocard"><span class="n">10</span><span class="oi">V</span><span class="ot">Use cartography, symbology, simplification, image pyramids, and tiled maps for scalable GIS visualization and communication.</span></div>
+  </div>
+
+  <h2 id="project">Semester Project</h2>
+  <p>The running project is the center of the course. Each team chooses a GIS problem, represents the data geometrically, and applies computational geometry primitives or spatial data structures to solve it. The project should include a real or realistic spatial dataset, a clear GIS question, explicit geometric representation choices, at least one core algorithmic method, and a final map, query workflow, prototype, or analysis artifact.</p>
+  <p>Teams may use QGIS, PostGIS, GeoPandas, Shapely, CGAL, Python, JavaScript mapping libraries, or another approved toolchain. The point is not tool volume; it is the ability to explain the GIS meaning, the geometric model, the algorithmic method, and the limitations of the result.</p>
+
+  <div class="pcard">
+    <h3><span class="n">P1</span>Student Project Presentation 1 &middot; Proposal</h3>
+    <p class="projmeta">20% of the grade &middot; week 5 &middot; problem, data, representation, and plan</p>
+    <ul>
+      <li>GIS problem, motivation, target users, and intended map or analysis output.</li>
+      <li>Dataset or map layers, coordinate reference system, and data quality risks.</li>
+      <li>Initial geometric representation: points, lines, polygons, rasters, surfaces, or network graph.</li>
+      <li>Planned computational geometry primitive, algorithm, or spatial data structure.</li>
+    </ul>
+  </div>
+  <div class="pcard">
+    <h3><span class="n">P2</span>Student Project Presentation 2 &middot; Interim</h3>
+    <p class="projmeta">30% of the grade &middot; week 8 &middot; working foundation and spatial-method review</p>
+    <ul>
+      <li>Working prototype, notebook, map workflow, database query, or algorithm demo.</li>
+      <li>Current GIS layers, geometric data model, spatial predicates, and indexing choices.</li>
+      <li>Early results, map screenshots, query outputs, or validation examples.</li>
+      <li>Open issues, next steps, and algorithmic or data-quality tradeoffs.</li>
+    </ul>
+  </div>
+  <div class="pcard">
+    <h3><span class="n">P3</span>Student Project Presentation 3 &middot; Final</h3>
+    <p class="projmeta">50% of the grade &middot; week 13 &middot; complete project and oral defense</p>
+    <ul>
+      <li>Completed GIS product or analysis with final maps, queries, prototype, or report.</li>
+      <li>Clear explanation of the computational geometry primitive, algorithm, or index used.</li>
+      <li>Evaluation of correctness, edge cases, performance, and spatial interpretation.</li>
+      <li>Short oral defense: any team member can explain any part of the project.</li>
+    </ul>
+  </div>
+
+  <h3 id="ideas">Example Project Ideas</h3>
+  <p>Each idea below combines GIS knowledge with computational geometry. Teams may take one as-is or propose a variant of comparable scope.</p>
+  <div class="ocards">
+    <div class="ocard"><span class="oi">P</span><span class="ot"><b>Parcel containment checker.</b> Test whether addresses, trees, incidents, or sensors fall inside parcel, zoning, or municipal polygons using point-in-polygon and topology validation.</span></div>
+    <div class="ocard"><span class="oi">O</span><span class="ot"><b>Land-use overlay analyzer.</b> Combine zoning, flood-risk, land-use, or infrastructure layers using polygon clipping and map overlay operations.</span></div>
+    <div class="ocard"><span class="oi">N</span><span class="ot"><b>Nearest facility service areas.</b> Use nearest-neighbor search, Voronoi regions, and distance measures to assign demand points to clinics, schools, shelters, or transit stops.</span></div>
+    <div class="ocard"><span class="oi">T</span><span class="ot"><b>Terrain and elevation model.</b> Build or analyze a TIN or triangulated surface from elevation points, then visualize slope, drainage, or visibility patterns.</span></div>
+    <div class="ocard"><span class="oi">R</span><span class="ot"><b>Route and reachability planner.</b> Model roads, paths, or utility lines as spatial networks and compute shortest paths or reachable areas.</span></div>
+    <div class="ocard"><span class="oi">I</span><span class="ot"><b>Spatial index benchmark.</b> Compare brute-force search with quadtree, k-d tree, or R-tree indexing for range queries, spatial joins, or nearest-neighbor tasks.</span></div>
+    <div class="ocard"><span class="oi">S</span><span class="ot"><b>Map simplification tool.</b> Simplify road, boundary, or coastline geometry for multiple zoom levels while preserving shape quality and topology.</span></div>
+    <div class="ocard"><span class="oi">M</span><span class="ot"><b>Imagery-derived feature map.</b> Use aerial or satellite imagery outputs as GIS layers, then analyze geometry, proximity, area, or spatial distribution.</span></div>
+  </div>
+
+  <h2 id="weekly">Weekly Materials</h2>
+  <p>Each week combines the in-class plan with a study trail: lecture focus, practice brief, videos, official documentation, tutorials, and readings. In weeks 5, 8, and 13, the practice slot is a <b>Student Project Presentation</b>.</p>
+  <table class="weeks">
+    <thead><tr><th>Weekly plan, lecture focus, and practice focus</th></tr></thead>
+    <tbody>
+      <tr class="part"><td>Part I &middot; GIS Concepts As Geometric Objects</td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 1</span><span class="weektopic"><b>GIS layers, maps, and geometric representation</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Mapping technologies, map scale, vector layers, raster layers, thematic layers, image layers, and GIS as geometric data.</div>
+        <div class="weekstudy"><i>Practice</i>Inspect GIS layers and classify each dataset as points, polylines, polygons, rasters, grids, or surfaces. Define possible semester project domains.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/playlist?list=PLNlgrx8NC0L8HXWQO6ll8sMgugL1sv5wL">Watch EN: GIS introduction</a><a href="https://www.youtube.com/watch?v=893ilgvnz2M">Watch HE: מבוא ל-GIS</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/index.html">QGIS Training Manual</a>, course introduction and creating a basic map.</span><span class="study-block"><i>Tutorial</i> <a href="https://onsgeo.github.io/geospatial-training/docs/intro_to_qgis">Introduction to QGIS</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 2</span><span class="weektopic"><b>Coordinate systems, projections, and robust predicates</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Geodesy, datums, projections, coordinate systems, spatial reference systems, orientation tests, sidedness tests, and degeneracies.</div>
+        <div class="weekstudy"><i>Practice</i>Transform sample coordinates, compare projected and geographic coordinates, and implement basic orientation and distance predicates.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=bVi7dCBu1hU">Watch EN: QGIS CRS and projections</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://docs.qgis.org/latest/en/docs/user_manual/working_with_projections/working_with_projections.html">QGIS coordinate reference systems</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/reproject_transform.html">QGIS reprojection and transformation lesson</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 3</span><span class="weektopic"><b>Containment, crossing, and topology in vector GIS</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Point-in-polygon tests, ray casting, winding number intuition, segment intersection, parcel containment, network crossings, and topology cleaning.</div>
+        <div class="weekstudy"><i>Practice</i>Implement point-in-polygon and segment-intersection checks on small parcel, road, or zoning examples.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=gPnZ2Y6IJ3I">Watch EN: points in polygons in QGIS</a><a href="https://www.youtube.com/watch?v=BA79rJxiGCs">Watch HE: מבוא לגיאומטריה חישובית</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://www.qgistutorials.com/en/docs/3/performing_spatial_queries.html">Performing Spatial Queries in QGIS</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://shapely.readthedocs.io/en/stable/manual.html#predicates-and-relationships">Shapely predicates and relationships</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 4</span><span class="weektopic"><b>Spatial extent, convex hulls, and bounding geometries</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Spatial extent analysis, bounding boxes, convex hulls, monotone chain or Graham scan, geographic envelopes, and point-cloud summaries.</div>
+        <div class="weekstudy"><i>Practice</i>Compute bounding boxes and convex hulls for sample GPS or facility datasets. Prepare project proposal materials.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/playlist?list=PLubYOWSl9mIvTio-1bXWnhE9LdeXfox1z">Watch EN: computational geometry, convex hull sequence</a><a href="https://www.youtube.com/watch?v=3EszMemZimw">Watch HE: קמירות</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://cp-algorithms.com/geometry/convex-hull.html">Convex Hull construction</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://shapely.readthedocs.io/en/stable/manual.html#object.convex_hull">Shapely convex hull</a>.</span></div>
+      </td></tr>
+      <tr class="part"><td>Part II &middot; Geometric Algorithms For GIS Analysis</td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 5</span><span class="weektopic"><b>Project proposal presentations, terrain, and triangulation</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Digital terrain models, TIN surfaces, polygon decomposition, triangulation, elevation data, and surface representation.</div>
+        <div class="weekstudy presentation-slot"><i>Practice &middot; Project Presentation</i><b>Proposal presentations.</b> GIS problem, dataset, representation, geometric primitive, and planned implementation.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/playlist?list=PLE1010BEDB031C039">Watch EN: computational geometry triangulation topics</a><a href="https://www.youtube.com/watch?v=BA79rJxiGCs">Watch HE: גיאומטריה חישובית</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://doc.cgal.org/latest/Triangulation_2/index.html">CGAL 2D triangulations</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/rasters/index.html">QGIS raster module</a>, for terrain and elevation context.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 6</span><span class="weektopic"><b>Proximity GIS, Voronoi diagrams, and Delaunay triangulation</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Nearest facilities, service areas, proximity regions, Voronoi diagrams, Delaunay triangulation, interpolation intuition, and facility-location examples.</div>
+        <div class="weekstudy"><i>Practice</i>Build a proximity analysis for service points or sensors, and relate Voronoi cells to GIS service areas.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=SBt3cQ2Fdw0">Watch EN: Voronoi polygons in QGIS</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://doc.cgal.org/latest/Voronoi_diagram_2/index.html">CGAL 2D Voronoi diagrams</a>; <a href="https://doc.cgal.org/latest/Triangulation_2/index.html">CGAL Delaunay triangulations</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#voronoi-polygons">QGIS Voronoi polygons algorithm</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 7</span><span class="weektopic"><b>Map overlay, polygon clipping, and planar subdivisions</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Layer intersection, polygon clipping, overlay analysis, planar subdivisions, arrangement intuition, and combining thematic GIS layers.</div>
+        <div class="weekstudy"><i>Practice</i>Perform an overlay workflow such as land-use by municipal boundary, buffer by parcel, or environmental zone by road corridor.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=ubjW3Vk9zpQ">Watch EN: spatial joins in PostGIS and QGIS</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://postgis.net/workshops/postgis-intro/joins.html">PostGIS spatial joins</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://www.qgistutorials.com/en/docs/3/performing_spatial_queries.html">QGIS spatial queries tutorial</a>.</span></div>
+      </td></tr>
+      <tr class="part"><td>Part III &middot; Scalable GIS Queries And Map Systems</td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 8</span><span class="weektopic"><b>Interim project presentations, geodatabases, and spatial indexing</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Geodatabases, spatial database queries, quadtrees, k-d trees, R-trees, bounding boxes, indexing tradeoffs, and map-query acceleration.</div>
+        <div class="weekstudy presentation-slot"><i>Practice &middot; Project Presentation</i><b>Interim presentations.</b> Prototype, data representation, spatial query strategy, early results, and next steps.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=ubjW3Vk9zpQ">Watch EN: spatial joins and indexes context</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://postgis.net/workshops/postgis-intro/indexing.html">PostGIS spatial indexing</a>; <a href="https://shapely.readthedocs.io/en/stable/strtree.html">Shapely STRtree</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/spatial_databases/spatial_queries.html">QGIS spatial database queries</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 9</span><span class="weektopic"><b>Spatial queries, nearest neighbors, and remote-sensing layers</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Point location, window queries, proximity search, spatial joins, GPS observations, LiDAR point clouds, imagery-derived features, and query complexity.</div>
+        <div class="weekstudy"><i>Practice</i>Implement or configure a nearest-neighbor, range-query, or spatial-join workflow using project-style data.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=gPnZ2Y6IJ3I">Watch EN: point queries in QGIS</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://postgis.net/workshops/postgis-intro/knn.html">PostGIS nearest-neighbor search</a>; <a href="https://postgis.net/docs/geometry_distance_knn.html">PostGIS KNN distance operator</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://postgis.net/workshops/postgis-intro/joins.html">PostGIS spatial joins</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 10</span><span class="weektopic"><b>Spatial networks and shortest paths</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Road networks, graph models embedded in space, shortest paths, routing, network costs, and spatial constraints.</div>
+        <div class="weekstudy"><i>Practice</i>Model a small road, pedestrian, or utility network and run a routing or reachability analysis.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=CpMp2qBqSmM">Watch EN: QGIS shortest path and service area</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/network_analysis.html">QGIS network analysis lesson</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://www.qgistutorials.com/en/docs/3/basic_network_analysis.html">Basic Network Visualization and Routing in QGIS</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 11</span><span class="weektopic"><b>Cartography, symbology, and geometric simplification</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Cartographic communication, symbology, labeling, scale-dependent detail, line simplification, polygon simplification, and geometric approximation.</div>
+        <div class="weekstudy"><i>Practice</i>Simplify a map layer, compare geometry quality across scales, and design a readable project map.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=SovdBaus7pM">Watch EN: QGIS map styling and layout</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/basic_map/symbology.html">QGIS symbology lesson</a>; <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.simplify.html">GeoPandas simplify</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://shapely.readthedocs.io/en/stable/manual.html#object.simplify">Shapely simplify</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 12</span><span class="weektopic"><b>Web maps, imagery integration, and scalable spatial products</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Image integration, mosaics, orthophotos, image pyramids, tiled web maps, spatial APIs, and scalable geometric processing.</div>
+        <div class="weekstudy"><i>Practice</i>Prepare final project maps, figures, query outputs, or prototype demonstrations for presentation.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/watch?v=SovdBaus7pM">Watch EN: QGIS project workflow review</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/rasters/index.html">QGIS raster module</a>; <a href="https://docs.qgis.org/latest/en/docs/user_manual/working_with_ogc/ogc_client_support.html">QGIS OGC and web services support</a>.</span><span class="study-block"><i>Tutorial</i> <a href="https://docs.qgis.org/latest/en/docs/training_manual/complete_analysis/index.html">QGIS completing the analysis module</a>.</span></div>
+      </td></tr>
+      <tr><td class="weekcell">
+        <p class="weektop"><span class="weeknum">Week 13</span><span class="weektopic"><b>Final student project presentations</b></span></p>
+        <div class="weekrule"></div>
+        <div class="weekstudy"><i>Lecture</i>Course synthesis: GIS knowledge, geometric primitives, spatial data structures, and map algorithms as one design vocabulary.</div>
+        <div class="weekstudy presentation-slot"><i>Practice &middot; Project Presentation</i><b>Final presentations.</b> Completed project, GIS interpretation, computational-geometry explanation, evaluation, limitations, and demonstration.</div>
+        <div class="weekrule"></div>
+        <div class="weeklinks"><a href="https://www.youtube.com/playlist?list=PLNlgrx8NC0L8HXWQO6ll8sMgugL1sv5wL">Watch EN: GIS review playlist</a><a href="https://www.youtube.com/playlist?list=PLE1010BEDB031C039">Watch EN: computational geometry review</a></div>
+        <div class="weekstudy"><span class="study-block"><i>Reading</i> Review selected project-relevant sections from the QGIS Training Manual, PostGIS workshop, and computational geometry references.</span><span class="study-block"><i>Tutorial</i> Final project documentation, map export, and oral defense rehearsal.</span></div>
+      </td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="video-references">Video References</h2>
+  <p>These video resources support the weekly plan. English materials are the primary watch list; Hebrew materials support review, terminology, and local context where a relevant source exists.</p>
+  <h3>English Videos</h3>
+  <div class="refgrid">
+    <div class="refcard"><div class="kind">English GIS</div><div class="body"><a href="https://www.youtube.com/playlist?list=PLNlgrx8NC0L8HXWQO6ll8sMgugL1sv5wL">Introduction to Geographic Information Systems</a> <span class="by">&middot; YouTube playlist</span><p class="note">Useful for GIS components, vector data, topology, raster data, and introductory spatial analysis.</p></div></div>
+    <div class="refcard"><div class="kind">English GIS</div><div class="body"><a href="https://www.youtube.com/watch?v=SovdBaus7pM">Learn GIS: QGIS Full Course for Beginners</a> <span class="by">&middot; YouTube</span><p class="note">Practical GIS workflow support for data loading, layer inspection, styling, and map production.</p></div></div>
+    <div class="refcard"><div class="kind">English CG</div><div class="body"><a href="https://www.youtube.com/playlist?list=PLE1010BEDB031C039">Computational Geometry</a> <span class="by">&middot; NPTEL playlist</span><p class="note">Algorithmic support for line sweep, visibility, triangulation, Voronoi diagrams, and geometric searching.</p></div></div>
+    <div class="refcard"><div class="kind">English CG</div><div class="body"><a href="https://www.youtube.com/playlist?list=PLubYOWSl9mIvTio-1bXWnhE9LdeXfox1z">Computational Geometry</a> <span class="by">&middot; Philipp Kindermann</span><p class="note">Concise lecture sequence beginning with convex hulls and other core geometric algorithms.</p></div></div>
+    <div class="refcard"><div class="kind">English QGIS</div><div class="body"><a href="https://www.youtube.com/watch?v=bVi7dCBu1hU">QGIS Coordinate Reference Systems and Projections</a> <span class="by">&middot; YouTube</span><p class="note">Direct support for week 2 on CRS and projection choices.</p></div></div>
+    <div class="refcard"><div class="kind">English QGIS</div><div class="body"><a href="https://www.youtube.com/watch?v=gPnZ2Y6IJ3I">Count How Many Points In An Area In QGIS</a> <span class="by">&middot; YouTube</span><p class="note">Direct support for week 3 point-in-polygon analysis.</p></div></div>
+    <div class="refcard"><div class="kind">English QGIS</div><div class="body"><a href="https://www.youtube.com/watch?v=SBt3cQ2Fdw0">Voronoi Polygons in QGIS</a> <span class="by">&middot; YouTube</span><p class="note">Direct support for week 6 proximity GIS and Voronoi regions.</p></div></div>
+    <div class="refcard"><div class="kind">English QGIS</div><div class="body"><a href="https://www.youtube.com/watch?v=CpMp2qBqSmM">QGIS Network Analysis: Shortest Path and Service Area</a> <span class="by">&middot; YouTube</span><p class="note">Direct support for week 10 routing and spatial networks.</p></div></div>
+  </div>
+
+  <h3>Hebrew Videos</h3>
+  <div class="refgrid">
+    <div class="refcard"><div class="kind">Hebrew GIS</div><div class="body"><a href="https://www.youtube.com/watch?v=893ilgvnz2M">קורס GIS, שיעור 1: מבוא</a> <span class="by">&middot; YouTube</span><p class="note">Hebrew introduction to GIS concepts and terminology.</p></div></div>
+    <div class="refcard"><div class="kind">Hebrew GIS</div><div class="body"><a href="https://www.elevify.com/he-il/%D7%A7%D7%95%D7%A8%D7%A1%D7%99%D7%9D/%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%98%D7%91%D7%A2-%D7%95%D7%9E%D7%97%D7%A7%D7%A8/%D7%92%D7%90%D7%95%D7%92%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%92%D7%90%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94/%D7%A7%D7%95%D7%A8%D7%A1-%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA-%D7%9E%D7%99%D7%93%D7%A2-%D7%92%D7%99%D7%90%D7%95%D7%92%D7%A8%D7%A4%D7%99%D7%95%D7%AA-gis-c2173">קורס מערכות מידע גיאוגרפיות GIS</a> <span class="by">&middot; Elevify</span><p class="note">Hebrew GIS course page covering spatial data types, coordinate systems, cartography, and analysis topics.</p></div></div>
+    <div class="refcard"><div class="kind">Hebrew CG</div><div class="body"><a href="https://www.youtube.com/watch?v=BA79rJxiGCs">יחידה 1: מבוא, מהי גיאומטריה חישובית?</a> <span class="by">&middot; YouTube</span><p class="note">Hebrew introduction to computational geometry concepts from an Open University style course sequence.</p></div></div>
+    <div class="refcard"><div class="kind">Hebrew CG</div><div class="body"><a href="https://www.youtube.com/watch?v=3EszMemZimw">קבוצה קמורה ופונקציה קמורה</a> <span class="by">&middot; YouTube</span><p class="note">Hebrew support for convexity vocabulary around week 4.</p></div></div>
+    <div class="refcard"><div class="kind">Hebrew CG</div><div class="body"><a href="https://omrit.filtser.com/CG">גיאומטריה חישובית</a> <span class="by">&middot; Omrit Filtser</span><p class="note">Hebrew course page describing geometric modelling with points, segments, polygons, and efficient algorithms.</p></div></div>
+  </div>
+
+  <h2 id="ai-usage">AI Usage</h2>
+  <p>Using an AI assistant is <b>encouraged</b> in this course for exploration, code review, data-cleaning ideas, map interpretation, and explanation practice. Two conditions keep the learning genuine: students keep <b>full ownership of, and responsibility for, everything they submit</b>, and must be able to <b>explain and defend</b> every GIS decision, geometric method, prompt-assisted result, and line of code.</p>
+  <p>Every weekly project increment follows a three-part model:</p>
+  <div class="steps">
+    <div class="step a"><h3><span class="tag">Part A &middot; AI assistant welcome</span>Explore</h3><p>Use an assistant to compare GIS workflows, generate small examples, clarify geometric predicates, or identify edge cases in spatial data.</p></div>
+    <div class="step b"><h3><span class="tag">Part B &middot; verification required</span>Run And Inspect</h3><p>Run the workflow, inspect maps and attributes, check coordinate systems, test edge cases, and verify that generated outputs match the spatial question.</p></div>
+    <div class="step c"><h3><span class="tag">Part C &middot; in plain language</span>Review And Defend</h3><p>Explain the GIS meaning, the geometric representation, the algorithmic method, and where the result would fail or need better data.</p></div>
+  </div>
+
+  <h2>Assessment And Grading</h2>
+  <p>Grading is project-based, with weight on GIS understanding, correct spatial representation, algorithmic reasoning, map quality, validation, and the ability to defend decisions. The running project is the single deliverable, built up through weekly increments and graded at the three Student Project Presentations. There are no written exams.</p>
+  <table class="gtab">
+    <thead><tr><th>Component</th><th>What it covers</th><th>Weight</th></tr></thead>
+    <tbody>
+      <tr><td><b>Project &middot; Proposal</b></td><td>Student Project Presentation 1: GIS problem, dataset, coordinate choices, geometric representation, planned algorithm, risks, and work plan (week 5).</td><td class="pct">20%</td></tr>
+      <tr><td><b>Project &middot; Interim</b></td><td>Student Project Presentation 2: working prototype or workflow, spatial data model, GIS outputs, algorithmic method, validation examples, and next steps (week 8).</td><td class="pct">30%</td></tr>
+      <tr><td><b>Project &middot; Final</b></td><td>Student Project Presentation 3: complete GIS product or analysis, computational-geometry explanation, final maps or outputs, evaluation, limitations, and oral defense (week 13).</td><td class="pct">50%</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="references">Bibliography</h2>
+  <p>The reading list combines GIS foundations with computational-geometry and algorithmic-spatial-analysis references.</p>
+  <div class="refgrid">
+    <div class="refcard"><div class="kind">GIS Science</div><div class="body"><b>Geographic Information Systems and Science</b> <span class="by">&middot; Longley et al.</span><p class="note">Fourth edition, 2015.</p></div></div>
+    <div class="refcard"><div class="kind">Intro GIS</div><div class="body"><b>Introduction to Geographic Information Systems</b> <span class="by">&middot; Kang-tsung Chang</span><p class="note">Ninth edition, 2018 or 2019.</p></div></div>
+    <div class="refcard"><div class="kind">Fundamentals</div><div class="body"><b>GIS Fundamentals: A First Text on Geographic Information Systems</b> <span class="by">&middot; Paul Bolstad</span><p class="note">Seventh edition, 2022.</p></div></div>
+    <div class="refcard"><div class="kind">Algorithms</div><div class="body"><b>Computational Geometry: Algorithms and Applications</b> <span class="by">&middot; de Berg, Cheong, van Kreveld, and Overmars</span><p class="note">Core reference for geometric primitives, triangulations, arrangements, Voronoi diagrams, and geometric searching.</p></div></div>
+    <div class="refcard"><div class="kind">Algorithms</div><div class="body"><b>Computational Geometry in C</b> <span class="by">&middot; Joseph O'Rourke</span><p class="note">Algorithmic reference for polygon operations, convex hulls, triangulation, and implementation-oriented geometry.</p></div></div>
+    <div class="refcard"><div class="kind">Principles</div><div class="body"><b>Principles of Geographical Information Systems</b> <span class="by">&middot; Burrough and McDonnell</span><p class="note">Third edition, 2015.</p></div></div>
+    <div class="refcard"><div class="kind">ArcGIS Pro</div><div class="body"><b>Getting to Know ArcGIS Pro</b> <span class="by">&middot; Esri Press</span><p class="note">Edition published in 2024.</p></div></div>
+  </div>
+
+  <footer>
+    Computational-geometry reframing of the GIS elective syllabus, styled to match the DotNetCourse layout and typography.
+  </footer>
+</main>
+</body>
+</html>
